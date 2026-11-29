@@ -14,3 +14,5 @@ Repository ini dibuat sebagai latihan penggunaan Git dan pengelolaan proyek.
 - Informasi pendidikan
 - Daftar keahlian
 - Tampilan dengan CSS
+##
+Tes Git Hook
