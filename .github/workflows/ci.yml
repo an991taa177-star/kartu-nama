@@ -1,0 +1,33 @@
+name: CI Kartu Nama
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    security:
+        name: Pemeriksaan Secret
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Gitleaks Scan
+              uses: gitleaks/gitleaks-action@v2
+
+    html-validation:
+        name: Validasi HTML
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Validasi file HTML
+              run: npx --yes html-validate "**/*.html"
