@@ -1,21 +1,69 @@
+:root {
+    color-scheme: light;
+    --page-background: #f5f0f5;
+    --text-color: #333;
+    --primary-heading: #8e5578;
+    --secondary-heading: #a56b8e;
+    --surface-color: #fff;
+    --border-color: #e8d8e2;
+    --chip-background: #f5f0f5;
+    --chip-color: #6f3a5b;
+    --card-shadow: 0 4px 12px rgba(80, 45, 65, 0.08);
+    --card-shadow-hover: 0 8px 18px rgba(80, 45, 65, 0.14);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-background: #211b24;
+    --text-color: #f3eaf1;
+    --primary-heading: #d9a8c6;
+    --secondary-heading: #c798b5;
+    --surface-color: #332a36;
+    --border-color: #59485c;
+    --chip-background: #493b4e;
+    --chip-color: #f0cce2;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --card-shadow-hover: 0 8px 18px rgba(0, 0, 0, 0.32);
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f0f5;
-    color: #333;
+    background-color: var(--page-background);
+    color: var(--text-color);
     margin: 0;
     padding: 40px;
 }
 
 h1 {
-    color: #8e5578;
+    color: var(--primary-heading);
 }
 
 h2 {
-    color: #a56b8e;
+    color: var(--secondary-heading);
 }
 
 ul {
     line-height: 1.8;
+}
+
+.theme-toggle {
+    margin-bottom: 24px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background-color: var(--chip-background);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--secondary-heading);
+    outline-offset: 3px;
 }
 
 .project-grid {
@@ -27,21 +75,21 @@ ul {
 
 .project-card {
     padding: 22px;
-    background-color: #fff;
-    border: 1px solid #e8d8e2;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(80, 45, 65, 0.08);
+    box-shadow: var(--card-shadow);
     transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .project-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(80, 45, 65, 0.14);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .project-card h3 {
     margin-top: 0;
-    color: #8e5578;
+    color: var(--primary-heading);
 }
 
 .project-card p {
@@ -58,8 +106,8 @@ ul {
 
 .project-technologies li {
     padding: 4px 10px;
-    color: #6f3a5b;
-    background-color: #f5f0f5;
+    color: var(--chip-color);
+    background-color: var(--chip-background);
     border-radius: 999px;
     line-height: 1.5;
 }
@@ -79,3 +127,4 @@ ul {
         grid-template-columns: 1fr;
     }
 }
+
