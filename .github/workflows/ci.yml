@@ -9,6 +9,10 @@ on:
 permissions:
     contents: read
 
+concurrency:
+    group: "pages"
+    cancel-in-progress: false
+
 jobs:
     security:
         name: Pemeriksaan Secret
@@ -33,3 +37,31 @@ jobs:
 
             - name: Validasi file HTML
               run: npx --yes html-validate "**/*.html"
+
+    deploy-pages:
+        name: Terbitkan ke GitHub Pages
+        needs: [security, html-validation]
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Konfigurasi GitHub Pages
+              uses: actions/configure-pages@v5
+
+            - name: Unggah artefak situs
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: "."
+
+            - name: Terbitkan ke GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
