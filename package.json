@@ -1,0 +1,25 @@
+{
+  "name": "kartu-nama",
+  "version": "1.0.0",
+  "description": "Halo! Saya Dewi Anggita Sari. Saya merupakan siswa SMK Negeri 1 Bukateja jurusan Rekayasa Perangkat Lunak (RPL). ## Keahlian - HTML - CSS -PHP -LARAVEL",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/an991taa177-star/kartu-nama.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/an991taa177-star/kartu-nama/issues"
+  },
+  "homepage": "https://github.com/an991taa177-star/kartu-nama#readme",
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

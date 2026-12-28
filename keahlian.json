@@ -1,0 +1,5 @@
+[
+  { "nama": "HTML & CSS Semantik", "tingkat": "Menengah" },
+  { "nama": "Git & GitHub Actions", "tingkat": "Menengah" },
+  { "nama": "Docker & Docker Compose", "tingkat": "Dasar" }
+]
